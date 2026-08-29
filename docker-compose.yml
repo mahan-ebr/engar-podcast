@@ -1,0 +1,20 @@
+services:
+  database:
+    image: postgres:14
+    pull_policy: never
+    environment:
+      POSTGRES_DB: podcast
+      POSTGRES_USER: podcast
+      POSTGRES_PASSWORD: podcast_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - podcast_database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U podcast -d podcast"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  podcast_database:
